@@ -4,6 +4,8 @@
 
 **NASA Space Apps Seoul 2025 해커톤** 참가 프로젝트입니다.
 
+![ExoVision 프로젝트 표지](docs/images/presentation/01-exovision-cover.png)
+
 서로 다른 세 우주망원경의 데이터를 하나의 학습 가능한 형태로 통합하고, 관측 대상의 물리적 특성을 바탕으로 `CONFIRMED`, `FALSE POSITIVE`, `CANDIDATE`를 판별하는 계층형 분류 시스템을 구현했습니다.
 
 ## 프로젝트 배경
@@ -17,6 +19,8 @@ ExoVision AI는 이 문제를 다음 두 단계로 나누었습니다.
 1. 판정이 명확한 `CONFIRMED`와 `FALSE POSITIVE`를 먼저 분류
 2. 1단계 모델의 확신도가 낮은 경우 별도 모델로 `CANDIDATE` 여부 판별
 
+![외계행성 탐색의 문제와 프로젝트 필요성](docs/images/presentation/02-problem-and-need.png)
+
 ## 프로젝트 목표
 
 - Kepler, K2, TESS 데이터의 구조와 단위를 하나의 기준으로 통합
@@ -25,6 +29,8 @@ ExoVision AI는 이 문제를 다음 두 단계로 나누었습니다.
 - 과적합을 억제하면서 안정적인 분류 모델 구축
 - 불확실한 `CANDIDATE` 라벨의 특성을 고려한 계층형 추론 구조 설계
 - 학습된 모델을 웹 서비스에서 사용할 수 있도록 API로 제공
+
+![ExoVision의 핵심 미션과 서비스 방향](docs/images/presentation/03-core-missions.png)
 
 ## 주요 도전 과제
 
@@ -120,6 +126,8 @@ NASA Exoplanet Archive의 세 관측 데이터셋을 사용했습니다.
 
 최종적으로 `21,271개` 샘플과 `25개` 정제 컬럼을 가진 통합 데이터셋을 구성했습니다.
 
+![Kepler, K2, TESS 데이터 통합과 결측치 복원](docs/images/presentation/04-data-integration.png)
+
 ## Feature Engineering
 
 기본적인 행성·항성·궤도 특성에 물리적 의미를 가진 10개 파생 특징을 추가해 총 29개 특징을 모델 학습에 사용했습니다.
@@ -190,6 +198,8 @@ flowchart TD
 | FALSE POSITIVE | 75.29% |
 | CANDIDATE | 65.58% |
 
+![2단계 분류 모델의 성능과 주요 인사이트](docs/images/presentation/05-model-results.png)
+
 ## 모델 해석
 
 세 모델의 중요도를 종합했을 때 다음 특성이 판별에 큰 영향을 미쳤습니다.
@@ -212,6 +222,8 @@ flowchart TD
 - 미션별·통합 데이터 통계 API
 - 모델 로드 상태를 확인하는 Health Check
 - Swagger와 ReDoc 기반 API 문서 제공
+
+![초보자와 전문가를 위한 입력 모드](docs/images/presentation/06-beginner-expert-modes.png)
 
 ## 결과 요약
 
