@@ -19,6 +19,8 @@ ExoVision AI splits the problem into two stages.
 1. First classify `CONFIRMED` and `FALSE POSITIVE`, whose status is clear
 2. When the first model's confidence is low, use a separate model to decide whether the object is a `CANDIDATE`
 
+![Confidence-based two-stage classification pipeline](docs/images/figures/two-stage-pipeline.png)
+
 ![The problem in exoplanet discovery and why the project is needed](docs/images/presentation/02-problem-and-need.png)
 
 ## Goals
@@ -82,6 +84,8 @@ The final label distribution is as follows.
 | CONFIRMED | 6,328 | 29.7% |
 | REFUTED | 22 | 0.1% |
 
+![Mission mix by label after integrating the three datasets](docs/images/figures/data-composition.png)
+
 ### Schema and unit unification
 
 - Mapped columns with the same physical meaning to Kepler-based names
@@ -123,6 +127,8 @@ Values whose distribution depends on conditions, such as orbital eccentricity, w
 | --- | ---: | ---: | ---: |
 | Total missing values | 90,142 | 19,967 | 77.8% reduction |
 | Missing rate | 15.13% | 3.76% | 75.2% reduction |
+
+![Missing values before and after preprocessing, with the reconstruction order](docs/images/figures/missing-values.png)
 
 The final integrated dataset has `21,271` samples and `25` cleaned columns.
 
@@ -197,6 +203,8 @@ flowchart TD
 | CONFIRMED | 73.58% |
 | FALSE POSITIVE | 75.29% |
 | CANDIDATE | 65.58% |
+
+![Accuracy by stage and per-class performance of the combined system](docs/images/figures/model-results.png)
 
 ![Performance of the 2-stage classification model and key insights](docs/images/presentation/05-model-results.png)
 
